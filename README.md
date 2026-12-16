@@ -25,9 +25,16 @@ Zum Bauen wird ein **JDK 25** benötigt (auch als Gradle-JVM in der IDE einstell
 
 ```powershell
 .\gradlew.bat build
+.\gradlew.bat createReleaseJar
+.\scripts\Test-ReleaseMixins.ps1
 ```
 
 Das fertige Addon liegt unter `build/libs/germanrpaddon-release.jar`.
+Für Laby.net erstellt `release.yml` bei jedem Push auf `main` das Artefakt
+`Artifacts`. Für einen GitHub-Release den Workflow **GitHub Release** auf
+`main` mit der gewünschten Versionsnummer starten. Mit `build_only` lässt
+sich der Build ohne Tag und Veröffentlichung prüfen.
+
 Falls ein sauberer Neubau nötig ist, `clean` separat vor `build` ausführen,
 da LabyGradle bereits bei der Projektkonfiguration Build-Metadaten erzeugt.
 Vor einer Veröffentlichung mit LabyMod für Minecraft 26.3 und installiertem

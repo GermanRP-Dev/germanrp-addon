@@ -47,7 +47,9 @@ jobs:
     - name: Build with Gradle
       env:
         VERSION: ${{ inputs.version || 'develop' }}
-      run: ./gradlew build --full-stacktrace
+      run: |
+        ./gradlew build --full-stacktrace
+        ./gradlew createReleaseJar
 
     - name: Verify release mixins
       shell: pwsh
