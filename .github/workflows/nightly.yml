@@ -27,6 +27,7 @@ jobs:
 
     outputs:
       version: ${{ steps.set_build_version.outputs.version }}
+      sha: ${{ steps.set_build_version.outputs.sha }}
 
     steps:
     - name: Checkout
@@ -39,6 +40,7 @@ jobs:
       id: set_build_version
       run: |
         SHA=$(git rev-parse --short HEAD)
+        echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
         echo "version=$SHA" >> $GITHUB_OUTPUT
 
     - name: Output result
@@ -52,6 +54,7 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       version: ${{ needs.retrieve_version.outputs.version }}
+      overwrite_sha: ${{ needs.retrieve_version.outputs.sha }}
       upload_artifacts: true
 
   release:
