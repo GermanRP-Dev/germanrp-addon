@@ -51,7 +51,7 @@ jobs:
 
     name: 🌙 Build nightly release
     needs: retrieve_version
-    uses: ./.github/workflows/build.yml
+    uses: ./.github/workflows/reusable-build.yml
     with:
       version: ${{ needs.retrieve_version.outputs.version }}
       overwrite_sha: ${{ needs.retrieve_version.outputs.sha }}

@@ -30,7 +30,7 @@ Zum Bauen wird ein **JDK 25** benötigt (auch als Gradle-JVM in der IDE einstell
 ```
 
 Das fertige Addon liegt unter `build/libs/germanrpaddon-release.jar`.
-Für Laby.net erstellt `release.yml` bei jedem Push auf `main` das Artefakt
+Für Laby.net erstellt `build.yml` bei jedem Push auf `main` das Artefakt
 `Artifacts`. Für einen GitHub-Release den Workflow **GitHub Release** auf
 `main` mit der gewünschten Versionsnummer starten. Mit `build_only` lässt
 sich der Build ohne Tag und Veröffentlichung prüfen.
