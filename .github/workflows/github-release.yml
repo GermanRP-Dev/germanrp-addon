@@ -1,0 +1,41 @@
+name: GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'The version of the release (e.g. 1.0.0)'
+        required: true
+        type: string
+      build_only:
+        description: 'Only build and upload the JAR, without creating a GitHub release'
+        type: boolean
+        default: false
+
+run-name: Build+${{ github.run_number }} release/${{ github.sha }}
+
+concurrency:
+  group: github-release-${{ github.ref }}
+
+jobs:
+  build:
+
+    name: 🚀 Build release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ inputs.version }}
+      upload_artifacts: true
+
+  release:
+
+    name: 🎉 Create release
+    if: ${{ !inputs.build_only }}
+    permissions:
+      contents: write
+    needs: build
+    uses: ./.github/workflows/create-release.yml
+    with:
+      nightly: false
+      version: ${{ inputs.version }}
