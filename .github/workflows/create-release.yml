@@ -58,6 +58,6 @@ jobs:
       run: |
         gh release create "$tag" \
           --title "$tag" \
-          --target main \
+          --target "${{ github.sha }}" \
           --generate-notes \
           artifacts/*-release.jar
